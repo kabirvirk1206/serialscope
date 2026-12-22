@@ -1,6 +1,8 @@
-# python_projects_assister (Serialscope)
+# SerialScope
 
 A small web dashboard that helps me while building hardware projects on a breadboard. Frontend is HTML/CSS/JS, backend is Python.
+
+![SerialScope with an Arduino Uno on COM7: live scope trace, I2C scanner and pinout](docs/img/scope.png)
 
 Boards i actually own and that this supports:
 
@@ -21,10 +23,27 @@ Boards i actually own and that this supports:
 
 ---
 
+## Screenshots
+
+| Scope and I²C scanner | Pinout with a pin selected |
+|---|---|
+| ![scope](docs/img/scope.png) | ![pinout](docs/img/pinout-i2c.png) |
+
+The scope shot is an Arduino Uno on COM7 reading a test signal on its analog pin (min 0.33 V, max 2.97 V). The pinout shot has A4 selected, showing GPIO, ADC and I2C_SDA.
+
+---
+
+## Limits
+
+- The firmware waits 50 ms between samples (`SAMPLE_DELAY` in `serialscope.ino`), so the scope is capped at about 20 samples/s. It's for slow signals like pots and sensors, not real waveforms.
+- Next: drop the fixed delay, sample on a timer and send binary frames, then measure the real rate.
+
+---
+
 ## Folder layout
 
 ```
-python_projects_assister/
+serialscope/
 ├── README.md
 ├── run_dev.sh
 │
@@ -79,4 +98,4 @@ python3 -m http.server 3000
 
 ---
 
-&copy; Kabir Virk 2026
+Released under the [MIT License](LICENSE). &copy; Kabir Virk 2026
